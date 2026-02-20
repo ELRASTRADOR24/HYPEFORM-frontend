@@ -334,24 +334,12 @@ export function Header() {
                       )}
 
                       <DropdownMenuSeparator className="bg-[var(--border)]" />
-                      <DropdownMenuLabel className="text-xs text-muted-foreground uppercase tracking-widest">{t("language") || "Language"}</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => setLanguage("en")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">English {language === "en" && "✓"}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLanguage("fr")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">Français {language === "fr" && "✓"}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLanguage("es")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">Español {language === "es" && "✓"}</DropdownMenuItem>
-
-                      <DropdownMenuSeparator className="bg-[var(--border)]" />
                       <DropdownMenuItem onClick={logout} className="text-red-500 hover:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20">{t("logout")}</DropdownMenuItem>
                     </>
                   ) : (
                     <>
                       <DropdownMenuItem asChild className="focus:bg-[var(--neu-bg)] focus:neu-pressed"><Link href="/login">{t("login")}</Link></DropdownMenuItem>
                       <DropdownMenuItem asChild className="focus:bg-[var(--neu-bg)] focus:neu-pressed"><Link href="/register">{t("register")}</Link></DropdownMenuItem>
-
-                      <DropdownMenuSeparator className="bg-[var(--border)]" />
-                      <DropdownMenuLabel className="text-xs text-muted-foreground uppercase tracking-widest">{t("language") || "Language"}</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => setLanguage("en")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">English {language === "en" && "✓"}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLanguage("fr")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">Français {language === "fr" && "✓"}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLanguage("es")} className="focus:bg-[var(--neu-bg)] focus:neu-pressed cursor-pointer">Español {language === "es" && "✓"}</DropdownMenuItem>
                     </>
                   )}
                 </DropdownMenuContent>
