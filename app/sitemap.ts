@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { getFallbackProducts } from '@/data/products';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://hypeform.com';
@@ -23,21 +24,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     // Dynamic Product Pages
-    let productRoutes: MetadataRoute.Sitemap = [];
+    let products: any[] = [];
     try {
-        const response = await fetch(`${apiUrl}/api/products`, { next: { revalidate: 3600 } });
+        const response = await fetch(`${apiUrl}/api/products`, {
+            next: { revalidate: 3600 },
+            signal: AbortSignal.timeout(5000) // Don't hang the build
+        });
+
         if (response.ok) {
-            const products = await response.json();
-            productRoutes = products.map((product: any) => ({
-                url: `${baseUrl}/product/${product.id}`,
-                lastModified: new Date(), // Ideally this would come from product.updatedAt
-                changeFrequency: 'weekly' as const,
-                priority: 0.9, // High priority for products
-            }));
+            products = await response.json();
+            console.log(`Sitemap: Successfully fetched ${products.length} products from API.`);
+        } else {
+            console.warn(`Sitemap: API returned ${response.status}. Falling back to static data.`);
+            products = getFallbackProducts();
         }
     } catch (error) {
-        console.error("Failed to generate product sitemap:", error);
+        console.warn("Sitemap: Failed to fetch products from API, using fallback data. Details:", error instanceof Error ? error.message : error);
+        products = getFallbackProducts();
     }
+
+    const productRoutes = products.map((product: any) => ({
+        url: `${baseUrl}/product/${product.id}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.9,
+    }));
 
     return [...routes, ...productRoutes];
 }
