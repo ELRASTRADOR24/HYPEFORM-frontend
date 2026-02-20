@@ -4,14 +4,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-bg: #f5f2eb;
-  --color-text: #1a1a1a;
+  /* Neumorphism color tokens */
+  --color-neu-bg: #e0e5ec;
+  --color-neu-bg-dark: #1a1d23;
 
-  --glass-bg: rgba(255, 255, 255, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.6);
+  --color-neu-shadow-light: rgba(255, 255, 255, 0.8);
+  --color-neu-shadow-dark-light: rgba(163, 177, 198, 0.6);
 
-  --shadow-soft: 8px 8px 20px rgba(0, 0, 0, 0.05);
-  --radius-soft: 20px;
+  --color-neu-shadow-dark-dark: rgba(0, 0, 0, 0.5);
+  --color-neu-shadow-light-dark: rgba(40, 46, 58, 0.9);
+
+  --color-glass-bg: rgba(224, 229, 236, 0.5);
+  --color-glass-border: rgba(255, 255, 255, 0.7);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -19,7 +23,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -39,11 +42,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -54,119 +52,281 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* DARK MODE */
-.dark {
-  --color-bg: #111111;
-  --color-text: #f5f5f5;
-
-  --glass-bg: rgba(30, 30, 30, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.1);
-
-  --shadow-soft: 8px 8px 20px rgba(0, 0, 0, 0.6);
-
-  --background: oklch(0.145 0 0);
-
-  --foreground: oklch(0.985 0 0);
-
-  --card: oklch(0.205 0 0);
-
-  --card-foreground: oklch(0.985 0 0);
-
-  --popover: oklch(0.205 0 0);
-
-  --popover-foreground: oklch(0.985 0 0);
-
-  --primary: oklch(0.922 0 0);
-
-  --primary-foreground: oklch(0.205 0 0);
-
-  --secondary: oklch(0.269 0 0);
-
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-
-  --muted-foreground: oklch(0.708 0 0);
-
-  --accent: oklch(0.269 0 0);
-
-  --accent-foreground: oklch(0.985 0 0);
-
-  --destructive: oklch(0.704 0.191 22.216);
-
-  --border: oklch(1 0 0 / 10%);
-
-  --input: oklch(1 0 0 / 15%);
-
-  --ring: oklch(0.556 0 0);
-
-  --chart-1: oklch(0.488 0.243 264.376);
-
-  --chart-2: oklch(0.696 0.17 162.48);
-
-  --chart-3: oklch(0.769 0.188 70.08);
-
-  --chart-4: oklch(0.627 0.265 303.9);
-
-  --chart-5: oklch(0.645 0.246 16.439);
-
-  --sidebar: oklch(0.205 0 0);
-
-  --sidebar-foreground: oklch(0.985 0 0);
-
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-
-  --sidebar-accent: oklch(0.269 0 0);
-
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-
-  --sidebar-border: oklch(1 0 0 / 10%);
-
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
+/* ─── LIGHT MODE — Warm Gray Neumorphism ─── */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 1rem;
+
+  /* Neumorphism base */
+  --neu-bg: #e0e5ec;
+  --neu-shadow-raised:
+    6px 6px 14px rgba(163, 177, 198, 0.7),
+    -6px -6px 14px rgba(255, 255, 255, 0.9);
+  --neu-shadow-inset:
+    inset 4px 4px 10px rgba(163, 177, 198, 0.7),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --neu-shadow-flat:
+    3px 3px 8px rgba(163, 177, 198, 0.6),
+    -3px -3px 8px rgba(255, 255, 255, 0.8);
+
+  /* Semantic tokens */
+  --background: #e0e5ec;
+  --foreground: #2d3748;
+  --card: #e0e5ec;
+  --card-foreground: #2d3748;
+  --popover: #e0e5ec;
+  --popover-foreground: #2d3748;
+  --primary: #6c63ff;
+  --primary-foreground: #ffffff;
+  --secondary: #d1d9e6;
+  --secondary-foreground: #4a5568;
+  --muted: #d1d9e6;
+  --muted-foreground: #718096;
+  --accent: #6c63ff;
+  --accent-foreground: #ffffff;
+  --destructive: #e53e3e;
+  --border: rgba(163, 177, 198, 0.4);
+  --input: #d1d9e6;
+  --ring: #6c63ff;
+  --sidebar: #e0e5ec;
+  --sidebar-foreground: #2d3748;
+  --sidebar-primary: #6c63ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d1d9e6;
+  --sidebar-accent-foreground: #4a5568;
+  --sidebar-border: rgba(163, 177, 198, 0.4);
+  --sidebar-ring: #6c63ff;
 }
 
+/* ─── DARK MODE — Deep Slate Neumorphism ─── */
+.dark {
+  --color-glass-bg: rgba(26, 29, 35, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+
+  /* Neumorphism base */
+  --neu-bg: #1a1d23;
+  --neu-shadow-raised:
+    6px 6px 14px rgba(0, 0, 0, 0.5),
+    -6px -6px 14px rgba(40, 46, 58, 0.9);
+  --neu-shadow-inset:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 10px rgba(40, 46, 58, 0.9);
+  --neu-shadow-flat:
+    3px 3px 8px rgba(0, 0, 0, 0.4),
+    -3px -3px 8px rgba(40, 46, 58, 0.8);
+
+  /* Semantic tokens */
+  --background: #1a1d23;
+  --foreground: #e2e8f0;
+  --card: #1e2128;
+  --card-foreground: #e2e8f0;
+  --popover: #1e2128;
+  --popover-foreground: #e2e8f0;
+  --primary: #7c73ff;
+  --primary-foreground: #ffffff;
+  --secondary: #252830;
+  --secondary-foreground: #a0aec0;
+  --muted: #252830;
+  --muted-foreground: #718096;
+  --accent: #7c73ff;
+  --accent-foreground: #ffffff;
+  --destructive: #fc8181;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: #252830;
+  --ring: #7c73ff;
+  --sidebar: #1a1d23;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #7c73ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #252830;
+  --sidebar-accent-foreground: #a0aec0;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #7c73ff;
+}
+
+/* ─── NEUMORPHISM UTILITIES ─── */
+@layer utilities {
+
+  /* Raised surface — the classic neumorphism card */
+  .neu-raised {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-raised);
+    border: none;
+  }
+
+  /* Inset / pressed surface */
+  .neu-inset {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset);
+    border: none;
+  }
+
+  /* Flat — subtle, for secondary elements */
+  .neu-flat {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-flat);
+    border: none;
+  }
+
+  /* Glass card on top of neumorphism bg */
+  .glass-card {
+    background-color: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--neu-shadow-raised);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary), #a855f7, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-blob {
+    animation: blob 8s infinite ease-in-out;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* ─── NEUMORPHIC COMPONENTS ─── */
+  
+  /* Standard Neumorphic Button */
+  .neu-btn {
+    @apply px-6 py-3 rounded-xl font-bold transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-raised);
+    color: var(--foreground);
+  }
+  
+  .neu-btn:hover {
+    @apply text-primary;
+    transform: translateY(-2px);
+  }
+
+  .neu-btn:active, .neu-btn.active {
+    box-shadow: var(--neu-shadow-inset);
+    transform: translateY(0);
+  }
+
+  /* Icon Button (Circular/Square) */
+  .neu-icon-btn {
+    @apply p-3 rounded-full transition-all duration-300 active:scale-95 flex items-center justify-center;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-raised);
+    color: var(--foreground);
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .neu-icon-btn:hover {
+    @apply text-primary;
+    transform: translateY(-2px);
+  }
+
+  .neu-icon-btn:active, .neu-icon-btn.active {
+    box-shadow: var(--neu-shadow-inset);
+    transform: translateY(0);
+  }
+
+  /* Neumorphic Input */
+  .neu-input {
+    @apply px-4 py-3 rounded-xl outline-none transition-all duration-300 w-full;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset);
+    border: 1px solid transparent; 
+    color: var(--foreground);
+  }
+
+  .neu-input:focus {
+    box-shadow: var(--neu-shadow-inset), 0 0 0 2px var(--primary);
+  }
+
+  /* Neumorphic Pressed/Inset Container */
+  .neu-pressed {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(25px, -40px) scale(1.08);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.94);
+  }
+}
+
+/* ─── BASE ─── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground transition-colors duration-500;
+    background-color: var(--neu-bg);
+    @apply text-foreground transition-colors duration-500;
   }
 }

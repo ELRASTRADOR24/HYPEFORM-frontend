@@ -1,0 +1,33 @@
+
+> hypeform@0.1.0 dev
+> next dev
+
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/johanson/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/johanson/hypeform/FrontendHYPEFORM/package-lock.json
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.135:3000
+- Environments: .env.local
+
+✓ Starting...
+✓ Ready in 560ms
+ GET /transfers 404 in 500ms (compile: 423ms, render: 77ms)
+ GET /stats 404 in 462ms (compile: 366ms, render: 95ms)
+ GET /shop 200 in 917ms (compile: 217ms, render: 700ms)
+ GET /login 200 in 120ms (compile: 49ms, render: 71ms)
+ GET / 200 in 114ms (compile: 59ms, render: 55ms)
+ GET /shop 200 in 50ms (compile: 3ms, render: 46ms)
+ GET /login 200 in 41ms (compile: 8ms, render: 32ms)
+ GET /register 200 in 93ms (compile: 74ms, render: 18ms)
+ GET / 200 in 33ms (compile: 6ms, render: 27ms)
+ GET /shop 200 in 52ms (compile: 4ms, render: 48ms)
+ GET /product/3 200 in 407ms (compile: 392ms, render: 15ms)
+ GET / 200 in 46ms (compile: 12ms, render: 35ms)
+ GET /shop 200 in 57ms (compile: 4ms, render: 53ms)
+ GET /product/4 200 in 25ms (compile: 9ms, render: 16ms)
+[?25h
